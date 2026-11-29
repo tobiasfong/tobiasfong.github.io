@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+    <meta name="description" content="An automated pipeline that sizes and installs speech bubbles, thought balloons and text captions into both webcomics and animations." />
 
     <!-- Open Graph / Twitter: controls how a shared link previews in Discord,
          Slack, Bluesky, etc. og:image must be an absolute URL. -->
@@ -11,14 +11,14 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://tobiasfong.github.io/projects/speech-bubble.html" />
     <meta property="og:title" content="Speech Bubble MCP Server | Tobias Fong" />
-    <meta property="og:description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+    <meta property="og:description" content="An automated pipeline that sizes and installs speech bubbles, thought balloons and text captions into both webcomics and animations." />
     <meta property="og:image" content="https://tobiasfong.github.io/img/og/og-speech-bubble.jpg" />
     <meta property="og:image:alt" content="Three speech bubbles over three people at a banquet in a gilded hall" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Speech Bubble MCP Server | Tobias Fong" />
-    <meta name="twitter:description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+    <meta name="twitter:description" content="An automated pipeline that sizes and installs speech bubbles, thought balloons and text captions into both webcomics and animations." />
     <meta name="twitter:image" content="https://tobiasfong.github.io/img/og/og-speech-bubble.jpg" />
     <meta name="twitter:image:alt" content="Three speech bubbles over three people at a banquet in a gilded hall" />
     <title>Speech Bubble MCP Server | Tobias Fong</title>
@@ -84,8 +84,8 @@
         <div class="section-kicker">MCP Server Project</div>
         <h1>Speech Bubble MCP Server</h1>
         <p class="lead" style="max-width: 660px; margin: 0 auto 1.5rem;">
-          Lettering for comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a
-          still page or animated over a video shot.
+          An automated pipeline that sizes and installs speech bubbles, thought balloons and text captions into
+          both webcomics and animations.
         </p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <span class="tag" style="background: var(--text); color: var(--bg);">MCP Server</span>
@@ -97,24 +97,38 @@
         </div>
       </header>
 
-      <!-- DRAFT PROSE throughout: factual placeholders for Tobias to rewrite in his own voice. -->
-
-      <!-- The result -->
+      <!-- The story -->
       <section style="max-width: 900px; margin: 0 auto 3rem;">
-        <div class="section-kicker" style="text-align:center;">The Product</div>
+        <div class="section-kicker" style="text-align:center;">The Story</div>
         <figure class="sb-shot">
           <img src="/img/manga/p14.jpg"
             alt="Three people at a banquet in a gilded hall, each with a speech bubble whose tail points to the speaker"
             width="1600" height="900" />
           <figcaption>A frame from the first manga video, lettered by the server. Every bubble was placed by hand.</figcaption>
         </figure>
-        <p style="max-width: 720px; margin: 2rem auto 0;">
-          This server was built for my <a href="/projects/anime-production.html#manga-video">manga video</a>:
-          127 bubbles across a seven-minute episode, in English. The AI harness decides which line goes in which
-          shot and where the speaker stands. The server does the mechanical part: fitting the type, drawing the
-          balloon, aiming the tail and timing the fades. It runs on the CPU, with no model, no network and no API
-          key.
-        </p>
+        <div style="max-width: 720px; margin: 2rem auto 0;">
+          <p>
+            I always planned to build a speech bubble MCP server, ever since I started the doomed Starry Knight
+            project, because you know, webcomics need speech bubbles. But I've been putting it off, partly because I
+            terminated the Starry Knight project, and because I've been focusing all of my attention on building my
+            visual novel lately.
+          </p>
+          <p>
+            However, after reaching a milestone (Act 3: Mount Hua is now complete), I decided to take a short break
+            and shifted my attention back to here. Actually, I shifted my action into building a manga video because
+            I've been seeing AI animations on my feed (particularly from Story Hub), and the incomplete videos left
+            me frustrated. Not to mention, the constant drifts in costumes — characters would switch outfits or
+            become totally different people — had me wondering.
+          </p>
+          <p>
+            What if I create my own manga video? There's already a few Japanese (and their English translated
+            versions) manga video channels on YouTube, such as Sekai no Fushigi, RomCom Manga Chan, Akatsuki's
+            RomCom Manga, Manga Rabbit HomeNoba, Uta's RomCom Manga, and a few more (I still remember Sato Keiichi
+            and his heroines, who alternate between Nagisa and Yui, and Tanaka Yuto). After all, the AI text to
+            speech voices with no emotion and flat delivery grated on my ears, and I have no access to voice actors.
+            So I decided I'll just create manga videos with speech bubbles instead of voice-acting.
+          </p>
+        </div>
         <div class="sb-trio">
           <figure class="sb-shot">
             <img src="/img/manga/p02.jpg" alt="A man clutching his head, with a thought in a white manga flash balloon ringed by radiating lines" loading="lazy" width="1600" height="900" />
@@ -131,76 +145,54 @@
         </div>
       </section>
 
-      <!-- The layout page -->
+      <!-- The Bubble Layout page -->
       <section style="max-width: 900px; margin: 0 auto 3rem;">
-        <div class="section-kicker">Placing bubbles by hand</div>
-        <h2>The layout page</h2>
+        <div class="section-kicker">Creating the tools</div>
+        <h2>The Bubble Layout page</h2>
         <p>
-          Automatic placement can't tell a face from a calm patch of background, and a bubble over a face is the
-          first thing an author rejects. So for a whole episode, the server opens a local page with every shot on
-          the frame its bubbles are held on, lettered by the same drawing code as the final video:
+          Initially, I had Claude Code automatically place the speech bubbles and text captions, but they kept
+          covering the characters' faces. Frustrated, I asked him to create an app or page that allows me to place
+          the speech bubbles manually. I wanted to keep it easy, so I asked for a drag and drop, as well as resize
+          function. But he'll first install the speech bubbles so that I can drag and resize them manually to my
+          satisfaction.
         </p>
-        <ul>
-          <li>drag a bubble to move it</li>
-          <li>drag the blue bar on its right edge to resize it, and the text re-wraps</li>
-          <li>drag the pink dot to aim its tail</li>
-        </ul>
+        <p>
+          My workflow involves me writing the script on a separate piece of document first. So you don't actually
+          write or edit the script or dialogue in this Bubble Layout page. Instead, I script the dialogue by hand,
+          save it as a Word Document, and then feed it to Claude. In fact, the script itself is part of a larger
+          storyboarding workflow, the full process of which you'll see in my
+          <a href="/projects/anime-production.html#manga-video">manga video project page</a>.
+        </p>
         <figure class="sb-shot" style="margin-top: 1.5rem;">
           <img src="/img/manga/bubble-layout-page.jpg"
-            alt="The layout page: one shot with three speech bubbles, each with a blue resize bar and a pink tail handle, and the shot's script listed underneath"
+            alt="The Bubble Layout page: one shot with three speech bubbles, each with a blue resize bar and a pink tail handle, and the shot's script listed underneath"
             loading="lazy" width="1020" height="686" />
-          <figcaption>One shot on the layout page, with the handles showing.</figcaption>
+          <figcaption>One shot on the Bubble Layout page, with the handles showing.</figcaption>
         </figure>
         <p style="margin-top: 1.5rem;">
-          Every drop re-renders that shot and saves at once. The words themselves can't be edited there; they
-          come from the script. For the manga video, every one of the 127 bubbles was moved or resized on this
-          page, under one rule: never over a face.
-        </p>
-        <p>
-          The page also turned out to be a frame check. Each shot holds its last frame on screen while its
-          bubbles are read, and a torn final frame from the video model, invisible in motion, is obvious as a
-          still. Thirteen shots in the episode had one, and all of them were spotted here and cut.
+          The Bubble Layout page also allows me to check the final frames of each shot, as they will pause on the
+          final frame long enough for the audience to read the caption text and dialogue. This actually has the
+          additional benefit of catching torn frames and cutting them out as I assemble the final cut of the manga
+          video.
         </p>
       </section>
 
-      <!-- What it draws -->
+      <!-- Features -->
       <section style="max-width: 720px; margin: 0 auto 3rem;">
         <div class="section-kicker">Features</div>
-        <h2>What it can letter</h2>
+        <h2>Lettering list</h2>
         <ul>
-          <li><strong>Five kinds of bubble:</strong> speech, thought, caption, shout and whisper. Thoughts can be
-            a cloud with a trail of dots, or a manga flash with no outline and no tail.</li>
-          <li><strong>Stills and video:</strong> a lettered PNG plus the bubbles alone on a transparent layer, or
-            bubbles animated over a clip, with fades, slides or a pop.</li>
-          <li><strong>Timing from the words:</strong> each bubble appears once the one before has been read, at 24
-            English characters or 7 Chinese, Japanese or Korean characters a second, and a shot holds its last
-            frame until everything has been read.</li>
+          <li><strong>Five kinds of bubble:</strong> speech, thought, caption, shout and whisper.</li>
+          <li><strong>Webcomic and video:</strong> I place the bubbles on a transparent layer in a PNG, or animate
+            the bubbles in a video by fading them in.</li>
+          <li><strong>Timing based on words:</strong> I time the bubbles so the audience can read them without
+            feeling it's too fast or too slow, at 24 English characters or 7 Chinese, Japanese or Korean characters
+            a second, and a pause on the final frame to ensure enough time for the audience to read everything.</li>
           <li><strong>Four languages:</strong> English, Japanese (vertical or horizontal), Chinese and Korean. The
             same bubble can carry every translation and be re-rendered in another language by name.</li>
-          <li><strong>One style per project:</strong> fonts, type size, colors, uppercase lettering and reading
-            order, saved once.</li>
+          <li><strong>Ensuring a consistent style:</strong> fonts, type size, colors, uppercase lettering and
+            reading order.</li>
         </ul>
-      </section>
-
-      <!-- How it works -->
-      <section style="max-width: 720px; margin: 0 auto 3rem;">
-        <div class="section-kicker">How It Works</div>
-        <h2>The bubble follows the text</h2>
-        <p>
-          The type size is fixed for the whole project, and the balloon is fitted around the words, never the
-          words squeezed into a balloon. Line breaks are chosen by trying every line count and keeping the
-          tightest ellipse, which gives the short-long-short shape of hand lettering.
-        </p>
-        <p>
-          Each shape is drawn twice: once grown by the stroke width in the outline color, then at size in the
-          fill color. A tail, a cloud's bumps or a shout's spikes therefore share one clean outline. Everything
-          is drawn at three times the size and scaled down.
-        </p>
-        <p>
-          Video frames are composited in Pillow, so ffmpeg only decodes and encodes, and even a stripped-down
-          ffmpeg build works. The preview and the final render call the same function, so an approved preview is
-          exactly what renders.
-        </p>
       </section>
 
       <!-- Tools -->
@@ -235,10 +227,11 @@
           <a href="/projects/novel-translation.html">Novel Translation</a>,
           <a href="/projects/anime-production.html">Anime Production</a>,
           <a href="/projects/music-generation.html">Music Generation</a> and
-          <a href="/projects/visual-novel.html">Visual Novel</a>. In the manga video, the Character &amp; Panel
-          Generator drew the stills, Anime Production animated them, this server lettered them, and Music
-          Generation sang and arranged my lyrics. Lettered stills are saved with the character server's output and lettered
-          videos with Anime Production's, so each piece lands where the next step looks for it.
+          <a href="/projects/visual-novel.html">Visual Novel</a>. For my manga video, I used the Character &amp;
+          Panel Generator to generate the frames, Anime Production to animate them, this Speech Bubble server to
+          add the speech bubbles and caption text, and Music Generation to generate the background music (I wrote
+          the lyrics). It's an entire ecosystem where the MCP servers work in concert and share notes to ensure
+          consistency throughout the project.
         </p>
       </section>
 
