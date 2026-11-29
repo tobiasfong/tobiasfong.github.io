@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="/style.css" />
     <link rel="icon" type="image/jpeg" href="/img/rowlet-logo.jpg" />
     <style>
+      /* Full-width text: style.css caps .project-content p and li at 68ch, which
+         left the prose in a narrow column beside 900px-wide images. */
+      .project-content p, .project-content li { max-width: none; }
       .sb-shot { margin: 0; }
       .sb-shot img {
         width: 100%;
@@ -83,7 +86,7 @@
       <header class="project-hero" style="text-align:center; padding: 3rem 0 2rem;">
         <div class="section-kicker">MCP Server Project</div>
         <h1>Speech Bubble MCP Server</h1>
-        <p class="lead" style="max-width: 660px; margin: 0 auto 1.5rem;">
+        <p class="lead" style="max-width: 900px; margin: 0 auto 1.5rem;">
           An automated pipeline that sizes and installs speech bubbles, thought balloons and text captions into
           both webcomics and animations.
         </p>
@@ -106,7 +109,7 @@
             width="1600" height="900" />
           <figcaption>A frame from the first manga video, lettered by the server. Every bubble was placed by hand.</figcaption>
         </figure>
-        <div style="max-width: 720px; margin: 2rem auto 0;">
+        <div style="max-width: 900px; margin: 2rem auto 0;">
           <p>
             I always planned to build a speech bubble MCP server, ever since I started the doomed Starry Knight
             project, because you know, webcomics need speech bubbles. But I've been putting it off, partly because I
@@ -177,7 +180,7 @@
       </section>
 
       <!-- Features -->
-      <section style="max-width: 720px; margin: 0 auto 3rem;">
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
         <div class="section-kicker">Features</div>
         <h2>Lettering list</h2>
         <ul>
@@ -195,7 +198,7 @@
       </section>
 
       <!-- Tools -->
-      <section style="max-width: 720px; margin: 0 auto 3rem;">
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
         <div class="section-kicker">Toolbox</div>
         <h2>Nine tools</h2>
         <table class="sb-tools">
@@ -217,7 +220,7 @@
       </section>
 
       <!-- Ecosystem -->
-      <section style="max-width: 720px; margin: 0 auto 3rem;">
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
         <div class="section-kicker">Ecosystem</div>
         <h2>Part of the Webcomic MCP network</h2>
         <p>
