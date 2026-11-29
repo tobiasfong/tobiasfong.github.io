@@ -754,12 +754,13 @@ footer {
   margin-bottom: 12px;
 }
 
+/* No max-width here: text fills its section, which sets its own width
+   (a 68ch cap here once left prose in a narrow column beside wider images). */
 .project-content p,
 .project-content li {
   font-size: var(--fs-prose);
   color: var(--text-body);
   line-height: 1.75;
-  max-width: 68ch;
 }
 
 /* .lead is (0,1,0) and loses to .project-content p (0,1,1), so without this the
