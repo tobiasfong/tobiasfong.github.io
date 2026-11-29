@@ -25,6 +25,68 @@
     <link rel="canonical" href="https://tobiasfong.github.io/projects/anime-production.html" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="icon" type="image/jpeg" href="/img/rowlet-logo.jpg" />
+    <style>
+      /* Two tabs: the original Anime Production page, and the Manga Video project.
+         Plain buttons over [hidden] panels; the hash (#anime-production or
+         #manga-video) picks the tab on load, so either can be linked to. */
+      .ap-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 1rem auto 0;
+        padding: 4px;
+        width: fit-content;
+        max-width: 100%;
+        background: var(--pill-bg);
+        border-radius: 999px;
+      }
+      .ap-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-body);
+        font: inherit;
+        font-size: var(--fs-body);
+        font-weight: 600;
+        padding: 0.55rem 1.2rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .ap-tab[aria-selected="true"] {
+        background: var(--bg);
+        color: var(--text);
+        box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      }
+      .ap-tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+      .mv-shot { margin: 0; }
+      .mv-shot img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .mv-shot figcaption {
+        font-size: var(--fs-caption);
+        color: var(--text-muted);
+        margin-top: 0.6rem;
+        text-align: center;
+      }
+      /* min-width:0 so grid items can shrink below the images' width
+         attributes on a phone instead of pushing the page sideways. */
+      .mv-pair, .mv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 1.25rem;
+      }
+      .mv-pair > *, .mv-grid > * { min-width: 0; }
+      .mv-grid { margin-top: 2rem; }
+      @media (max-width: 640px) {
+        .mv-pair, .mv-grid { grid-template-columns: 1fr; }
+      }
+      #manga-video h3 { margin-top: 2.25rem; }
+    </style>
 </head>
 
   <body>
@@ -42,6 +104,14 @@
       <p class="breadcrumb">
         <a href="/projects/">← Back to Projects</a>
       </p>
+
+      <div class="ap-tabs" role="tablist" aria-label="Project">
+        <button class="ap-tab" role="tab" id="ap-tab-anime" aria-controls="anime-production" aria-selected="true" data-ap-tab="anime-production">Anime Production</button>
+        <button class="ap-tab" role="tab" id="ap-tab-manga" aria-controls="manga-video" aria-selected="false" tabindex="-1" data-ap-tab="manga-video">Manga Video</button>
+      </div>
+
+      <!-- ── Anime Production tab ── -->
+      <div class="ap-panel" id="anime-production" role="tabpanel" aria-labelledby="ap-tab-anime">
 
       <header class="project-hero" style="text-align:center; padding: 3rem 0 2rem;">
         <div class="section-kicker">Agent Skill · MCP Server</div>
@@ -478,6 +548,180 @@
         </div>
       </section>
 
+      </div>
+
+      <!-- ── Manga Video tab ── DRAFT PROSE: factual placeholders for Tobias to rewrite. -->
+      <div class="ap-panel" id="manga-video" role="tabpanel" aria-labelledby="ap-tab-manga" hidden>
+
+      <header class="project-hero" style="text-align:center; padding: 3rem 0 2rem;">
+        <div class="section-kicker">Manga Video</div>
+        <h1>Manga Video</h1>
+        <p class="lead" style="max-width: 680px; margin: 0 auto 1.5rem;">
+          A seven-minute manga-style episode: still frames with a little motion, the dialogue in speech bubbles,
+          and no voices. I wrote the story; my local MCP servers drew, animated, lettered and scored it.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <span class="tag" style="background: var(--text); color: var(--bg);">MCP Servers</span>
+          <span class="tag">FLUX 3 Klein</span>
+          <span class="tag">LTX-2.5</span>
+          <span class="tag">ACE-Step 1.5</span>
+          <span class="tag">ComfyUI</span>
+          <span class="tag">Open-weight models</span>
+        </div>
+      </header>
+
+      <!-- The episode -->
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
+        <div class="section-kicker" style="text-align:center;">Episode 1</div>
+        <h2 style="text-align:center; margin-top:0.25rem;">My wife and I regressed 7 years after an accident, and now she chooses another man</h2>
+        <p style="max-width: 660px; margin: 0 auto 1.5rem; text-align:center; color: var(--text-body);">
+          After an accident, my wife and I went back 7 years in time, and this time, she chooses another man.
+        </p>
+        <figure style="margin: 0; display:flex; justify-content:center;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/ACEhYwgdDn0"
+            title="My wife and I regressed 7 years after an accident, and now she chooses another man"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+            style="width:100%; max-width:900px; aspect-ratio:16/9; border:0; border-radius:16px; box-shadow: 0 12px 40px rgba(0,0,0,0.18); display:block;"
+          ></iframe>
+        </figure>
+      </section>
+
+      <!-- What it is -->
+      <section style="max-width: 720px; margin: 0 auto 3rem;">
+        <div class="section-kicker">What It Is</div>
+        <h2>A different kind of video</h2>
+        <p>
+          The anime videos on the other tab are music videos: shots cut to a song, with the art doing the
+          storytelling. A manga video tells a story through dialogue, like a comic you watch. Each picture moves
+          for about two seconds, then holds while its bubbles appear one after another, at reading speed.
+        </p>
+        <p>
+          A few decisions shaped it. There are no voices and no narration; every word is text, in a bubble.
+          Mouths are never animated. Everything runs on open-weight models on my own laptop, with no paid or
+          cloud video service, so the only subscription involved is Claude. And I reviewed every frame.
+        </p>
+      </section>
+
+      <!-- How it was made -->
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
+        <div class="section-kicker">How It Was Made</div>
+        <h2>From script to episode</h2>
+
+        <h3>1. The script</h3>
+        <p>
+          I wrote the story and the script: 87 pictures in seven sections, each with its lines and a note on
+          what the picture shows. One picture reuses an earlier shot, so 86 were animated.
+        </p>
+
+        <h3>2. The stills</h3>
+        <p>
+          The <a href="/projects/character-panel.html">Character &amp; Panel Generator</a> drew every picture
+          with FLUX 3 Klein, locally, at 1536&times;864. Each character's look comes from the character bible,
+          the approved reference art, and is never typed into a prompt, which is what keeps the cast looking the
+          same from picture 1 to picture 87. The server gained sixteen tools for running a whole episode, from
+          <code>new_episode</code> and <code>render_frames</code> to <code>approve_frame</code>.
+        </p>
+        <div class="mv-pair">
+          <figure class="mv-shot">
+            <img src="/img/manga/p43_plain.jpg" alt="A woman in a blue gown holding out a check to a man in a black polo shirt in a gilded hall" loading="lazy" width="1600" height="900" />
+            <figcaption>The approved still</figcaption>
+          </figure>
+          <figure class="mv-shot">
+            <img src="/img/manga/p43.jpg" alt="The same picture lettered, with a narration caption at the top-left and the woman's line in a speech bubble" loading="lazy" width="1600" height="900" />
+            <figcaption>The same picture, lettered</figcaption>
+          </figure>
+        </div>
+
+        <h3>3. Frame review</h3>
+        <p>
+          Every picture went through a review page. I left a note on each picture that needed work; the fixes
+          were things like redrawing a boxed region, mirroring a hand or shrinking a feature, queued and rendered
+          one at a time. A few I fixed by hand myself, and my edits were carried onto the lossless file. Nothing
+          moved on until I approved it.
+        </p>
+        <figure class="mv-shot" style="margin-top: 1.25rem; max-width: 640px; margin-left: auto; margin-right: auto;">
+          <img src="/img/manga/frame-review-page.jpg"
+            alt="The frame review page: four approved pictures in two sections, each with its lines, a note on the staging, Approved, Reroll anyway and Needs a fix anyway buttons, and a note box"
+            loading="lazy" width="928" height="1204" />
+          <figcaption>The review page, cut down to four pictures.</figcaption>
+        </figure>
+
+        <h3>4. Motion</h3>
+        <p>
+          <a href="#anime-production" data-ap-tab="anime-production">Anime Production</a> animated each picture
+          with LTX-2.5 image-to-video, locally, on a 6&nbsp;GB laptop RTX 3060: 49 frames at 24 fps, about two
+          seconds a shot. Before anything rendered, each motion prompt was checked against its still, so the
+          model was never told about a prop that isn't in the picture. I reviewed every take: at least 147 takes
+          for the 86 approved shots, one group shot alone taking seven tries. A handful needed more than a new
+          take, from a trimmed ending to a clip played at half speed.
+        </p>
+
+        <h3>5. Lettering</h3>
+        <p>
+          The <a href="/projects/speech-bubble.html">Speech Bubble MCP server</a>, built for this episode,
+          lettered all 127 bubbles: speech, narration captions, three manga flash thought balloons and the
+          closing "To Be Continued". It suggested a spot for each one, below the speaker or top-left for
+          captions, and then I dragged and resized every bubble on its layout page, never over a face.
+        </p>
+        <figure class="mv-shot" style="margin-top: 1.25rem;">
+          <img src="/img/manga/bubble-layout-page.jpg"
+            alt="The bubble layout page: a shot with three speech bubbles, each with a blue resize bar and a pink tail handle"
+            loading="lazy" width="1020" height="686" />
+          <figcaption>The layout page, with the handles showing.</figcaption>
+        </figure>
+        <p style="margin-top: 1.25rem;">
+          The layout page also caught a problem the video hid. LTX tore the last frame of 13 shots, which is
+          invisible in motion but plain once that frame is held still under the bubbles. Every one was spotted
+          on the layout page and cut.
+        </p>
+
+        <h3>6. Music and assembly</h3>
+        <p>
+          The song is 「不会后悔」, my Mandarin lyrics sung and arranged by
+          <a href="/projects/music-generation.html">Music Generation</a> with ACE-Step 1.5: a slow ballad on
+          piano and strings, 3:30 long, the first take approved, played twice under the episode. The shots were
+          joined without re-encoding, in about ten seconds.
+        </p>
+
+        <div class="mv-grid">
+          <figure class="mv-shot">
+            <img src="/img/manga/p64.jpg" alt="A man in a black suit speaking to a man in a black polo shirt, with two speech bubbles" loading="lazy" width="1600" height="900" />
+          </figure>
+          <figure class="mv-shot">
+            <img src="/img/manga/p82.jpg" alt="A woman in a gray suit and a man in a black polo shirt talking in a hallway, each with a speech bubble" loading="lazy" width="1600" height="900" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Get it -->
+      <section style="display:flex; justify-content:center; margin: 0 auto 3rem;">
+        <div class="pill-card" style="max-width:640px; width:100%;">
+          <div class="section-kicker">For everyone's use</div>
+          <h2>Get the servers</h2>
+          <p>
+            Every server used here is open source (MIT), in the
+            <a href="https://github.com/tobiasfong/webcomic-toolkit" target="_blank" rel="noopener noreferrer">webcomic-toolkit</a>
+            repository: the
+            <a href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/character-panel-mcp" target="_blank" rel="noopener noreferrer">character-panel-mcp</a>
+            for the stills and the review page,
+            <a href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/anime-production-mcp" target="_blank" rel="noopener noreferrer">anime-production-mcp</a>
+            for the motion,
+            <a href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/speech-bubble-mcp" target="_blank" rel="noopener noreferrer">speech-bubble-mcp</a>
+            for the lettering and
+            <a href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/music-generation-mcp" target="_blank" rel="noopener noreferrer">music-generation-mcp</a>
+            for the song.
+          </p>
+          <a class="button" href="https://github.com/tobiasfong/webcomic-toolkit" target="_blank" rel="noopener noreferrer">
+            View the code on GitHub →
+          </a>
+        </div>
+      </section>
+
+      </div>
+
     </main>
 
   <footer class="project-footer">
@@ -488,5 +732,41 @@
   </footer>
 
     <script src="/script.js"></script>
+    <script>
+      // Tabs: show one panel, mark its button, and keep the hash in step so a
+      // link to #manga-video opens that tab. Any element with data-ap-tab
+      // switches, including links inside the panels.
+      (function () {
+        var tabs = document.querySelectorAll('.ap-tab');
+        var ids = ['anime-production', 'manga-video'];
+        function show(id, push) {
+          if (ids.indexOf(id) < 0) id = 'anime-production';
+          ids.forEach(function (p) { document.getElementById(p).hidden = (p !== id); });
+          tabs.forEach(function (t) {
+            var on = t.getAttribute('data-ap-tab') === id;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+          });
+          if (push) history.replaceState(null, '', '#' + id);
+        }
+        document.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-ap-tab]');
+          if (!el) return;
+          e.preventDefault();
+          show(el.getAttribute('data-ap-tab'), true);
+          if (!el.classList.contains('ap-tab')) window.scrollTo(0, 0);
+        });
+        document.querySelector('.ap-tabs').addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          var cur = document.querySelector('.ap-tab[aria-selected="true"]');
+          var i = Array.prototype.indexOf.call(tabs, cur);
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          show(next.getAttribute('data-ap-tab'), true);
+          next.focus();
+        });
+        window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+        show(location.hash.slice(1), false);
+      })();
+    </script>
   </body>
 </html>

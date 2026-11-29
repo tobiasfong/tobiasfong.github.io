@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+
+    <!-- Open Graph / Twitter: controls how a shared link previews in Discord,
+         Slack, Bluesky, etc. og:image must be an absolute URL. -->
+    <meta property="og:site_name" content="Tobias Fong" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://tobiasfong.github.io/projects/speech-bubble.html" />
+    <meta property="og:title" content="Speech Bubble MCP Server | Tobias Fong" />
+    <meta property="og:description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+    <meta property="og:image" content="https://tobiasfong.github.io/img/og/og-speech-bubble.jpg" />
+    <meta property="og:image:alt" content="Three speech bubbles over three people at a banquet in a gilded hall" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Speech Bubble MCP Server | Tobias Fong" />
+    <meta name="twitter:description" content="A local MCP server that letters comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a still or animated over a video shot. CPU only, with no model, no network and no API key." />
+    <meta name="twitter:image" content="https://tobiasfong.github.io/img/og/og-speech-bubble.jpg" />
+    <meta name="twitter:image:alt" content="Three speech bubbles over three people at a banquet in a gilded hall" />
+    <title>Speech Bubble MCP Server | Tobias Fong</title>
+    <link rel="canonical" href="https://tobiasfong.github.io/projects/speech-bubble.html" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" type="image/jpeg" href="/img/rowlet-logo.jpg" />
+    <style>
+      .sb-shot { margin: 0; }
+      .sb-shot img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .sb-shot figcaption {
+        font-size: var(--fs-caption);
+        color: var(--text-muted);
+        margin-top: 0.6rem;
+        text-align: center;
+      }
+      /* Three small lettered frames, one per bubble kind. min-width:0 so the
+         grid items can shrink below the images' intrinsic width on a phone. */
+      .sb-trio {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 1.5rem;
+      }
+      .sb-trio > * { min-width: 0; }
+      @media (max-width: 640px) {
+        .sb-trio { grid-template-columns: 1fr; }
+      }
+      .sb-tools { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+      .sb-tools th, .sb-tools td {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.55rem 0.6rem;
+        border-top: 1px solid var(--border);
+      }
+      .sb-tools th { color: var(--text); font-weight: 700; border-top: 0; }
+      .sb-tools code { white-space: nowrap; }
+    </style>
+</head>
+
+  <body>
+  <nav class="project-nav">
+    <div class="project-nav-inner">
+      <a href="/" class="project-nav-logo"><img src="/img/rowlet-logo.jpg" alt="Home" style="width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;" /></a>
+      <div class="project-nav-links">
+        <a href="/projects/">← Projects</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+    <main class="container project-content">
+      <p class="breadcrumb">
+        <a href="/projects/">← Back to Projects</a>
+      </p>
+
+      <header class="project-hero" style="text-align:center; padding: 3rem 0 2rem;">
+        <div class="section-kicker">MCP Server Project</div>
+        <h1>Speech Bubble MCP Server</h1>
+        <p class="lead" style="max-width: 660px; margin: 0 auto 1.5rem;">
+          Lettering for comics and manga videos: speech bubbles, thought balloons and captions, drawn onto a
+          still page or animated over a video shot.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <span class="tag" style="background: var(--text); color: var(--bg);">MCP Server</span>
+          <span class="tag">Python</span>
+          <span class="tag">Pillow</span>
+          <span class="tag">ffmpeg</span>
+          <span class="tag">MIT</span>
+          <span class="tag">Built with Claude</span>
+        </div>
+      </header>
+
+      <!-- DRAFT PROSE throughout: factual placeholders for Tobias to rewrite in his own voice. -->
+
+      <!-- The result -->
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
+        <div class="section-kicker" style="text-align:center;">The Product</div>
+        <figure class="sb-shot">
+          <img src="/img/manga/p14.jpg"
+            alt="Three people at a banquet in a gilded hall, each with a speech bubble whose tail points to the speaker"
+            width="1600" height="900" />
+          <figcaption>A frame from the first manga video, lettered by the server. Every bubble was placed by hand.</figcaption>
+        </figure>
+        <p style="max-width: 720px; margin: 2rem auto 0;">
+          This server was built for my <a href="/projects/anime-production.html#manga-video">manga video</a>:
+          127 bubbles across a seven-minute episode, in English. The AI harness decides which line goes in which
+          shot and where the speaker stands. The server does the mechanical part: fitting the type, drawing the
+          balloon, aiming the tail and timing the fades. It runs on the CPU, with no model, no network and no API
+          key.
+        </p>
+        <div class="sb-trio">
+          <figure class="sb-shot">
+            <img src="/img/manga/p02.jpg" alt="A man clutching his head, with a thought in a white manga flash balloon ringed by radiating lines" loading="lazy" width="1600" height="900" />
+            <figcaption>A manga "flash" thought balloon</figcaption>
+          </figure>
+          <figure class="sb-shot">
+            <img src="/img/manga/p09.jpg" alt="A couple at the center of a banquet, with a narration caption box in the top-left corner" loading="lazy" width="1600" height="900" />
+            <figcaption>A narration caption</figcaption>
+          </figure>
+          <figure class="sb-shot">
+            <img src="/img/manga/p87.jpg" alt="A man shouting and a woman in a blue gown, each with a speech bubble, and a To Be Continued box in the corner" loading="lazy" width="1600" height="900" />
+            <figcaption>Two speakers, and the episode's last box</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- The layout page -->
+      <section style="max-width: 900px; margin: 0 auto 3rem;">
+        <div class="section-kicker">Placing bubbles by hand</div>
+        <h2>The layout page</h2>
+        <p>
+          Automatic placement can't tell a face from a calm patch of background, and a bubble over a face is the
+          first thing an author rejects. So for a whole episode, the server opens a local page with every shot on
+          the frame its bubbles are held on, lettered by the same drawing code as the final video:
+        </p>
+        <ul>
+          <li>drag a bubble to move it</li>
+          <li>drag the blue bar on its right edge to resize it, and the text re-wraps</li>
+          <li>drag the pink dot to aim its tail</li>
+        </ul>
+        <figure class="sb-shot" style="margin-top: 1.5rem;">
+          <img src="/img/manga/bubble-layout-page.jpg"
+            alt="The layout page: one shot with three speech bubbles, each with a blue resize bar and a pink tail handle, and the shot's script listed underneath"
+            loading="lazy" width="1020" height="686" />
+          <figcaption>One shot on the layout page, with the handles showing.</figcaption>
+        </figure>
+        <p style="margin-top: 1.5rem;">
+          Every drop re-renders that shot and saves at once. The words themselves can't be edited there; they
+          come from the script. For the manga video, every one of the 127 bubbles was moved or resized on this
+          page, under one rule: never over a face.
+        </p>
+        <p>
+          The page also turned out to be a frame check. Each shot holds its last frame on screen while its
+          bubbles are read, and a torn final frame from the video model, invisible in motion, is obvious as a
+          still. Thirteen shots in the episode had one, and all of them were spotted here and cut.
+        </p>
+      </section>
+
+      <!-- What it draws -->
+      <section style="max-width: 720px; margin: 0 auto 3rem;">
+        <div class="section-kicker">Features</div>
+        <h2>What it can letter</h2>
+        <ul>
+          <li><strong>Five kinds of bubble:</strong> speech, thought, caption, shout and whisper. Thoughts can be
+            a cloud with a trail of dots, or a manga flash with no outline and no tail.</li>
+          <li><strong>Stills and video:</strong> a lettered PNG plus the bubbles alone on a transparent layer, or
+            bubbles animated over a clip, with fades, slides or a pop.</li>
+          <li><strong>Timing from the words:</strong> each bubble appears once the one before has been read, at 24
+            English characters or 7 Chinese, Japanese or Korean characters a second, and a shot holds its last
+            frame until everything has been read.</li>
+          <li><strong>Four languages:</strong> English, Japanese (vertical or horizontal), Chinese and Korean. The
+            same bubble can carry every translation and be re-rendered in another language by name.</li>
+          <li><strong>One style per project:</strong> fonts, type size, colors, uppercase lettering and reading
+            order, saved once.</li>
+        </ul>
+      </section>
+
+      <!-- How it works -->
+      <section style="max-width: 720px; margin: 0 auto 3rem;">
+        <div class="section-kicker">How It Works</div>
+        <h2>The bubble follows the text</h2>
+        <p>
+          The type size is fixed for the whole project, and the balloon is fitted around the words, never the
+          words squeezed into a balloon. Line breaks are chosen by trying every line count and keeping the
+          tightest ellipse, which gives the short-long-short shape of hand lettering.
+        </p>
+        <p>
+          Each shape is drawn twice: once grown by the stroke width in the outline color, then at size in the
+          fill color. A tail, a cloud's bumps or a shout's spikes therefore share one clean outline. Everything
+          is drawn at three times the size and scaled down.
+        </p>
+        <p>
+          Video frames are composited in Pillow, so ffmpeg only decodes and encodes, and even a stripped-down
+          ffmpeg build works. The preview and the final render call the same function, so an approved preview is
+          exactly what renders.
+        </p>
+      </section>
+
+      <!-- Tools -->
+      <section style="max-width: 720px; margin: 0 auto 3rem;">
+        <div class="section-kicker">Toolbox</div>
+        <h2>Nine tools</h2>
+        <table class="sb-tools">
+          <thead>
+            <tr><th>Tool</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>parse_script</code></td><td>turns a <code>NAME: line</code> script into bubbles, words untouched</td></tr>
+            <tr><td><code>fit_text</code></td><td>shows the line breaks and size a line would get, without drawing, to check a translation fits</td></tr>
+            <tr><td><code>letter_image</code></td><td>letters a still</td></tr>
+            <tr><td><code>letter_video</code></td><td>animates bubbles over a clip or a still, with single-frame previews first</td></tr>
+            <tr><td><code>set_project_style</code></td><td>saves a project's fonts, type size, colors and thought style</td></tr>
+            <tr><td><code>get_project_style</code></td><td>shows the saved style</td></tr>
+            <tr><td><code>list_lettering</code></td><td>lists saved lettering specs</td></tr>
+            <tr><td><code>get_lettering</code></td><td>opens one, to re-render it in another language</td></tr>
+            <tr><td><code>check_status</code></td><td>reports ffmpeg, a font for each language and where it writes</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Ecosystem -->
+      <section style="max-width: 720px; margin: 0 auto 3rem;">
+        <div class="section-kicker">Ecosystem</div>
+        <h2>Part of the Webcomic MCP network</h2>
+        <p>
+          It works alongside the <a href="/projects/mcp-background.html">Background Generator</a>, the
+          <a href="/projects/character-panel.html">Character &amp; Panel Generator</a>,
+          <a href="/projects/novel-translation.html">Novel Translation</a>,
+          <a href="/projects/anime-production.html">Anime Production</a>,
+          <a href="/projects/music-generation.html">Music Generation</a> and
+          <a href="/projects/visual-novel.html">Visual Novel</a>. In the manga video, the Character &amp; Panel
+          Generator drew the stills, Anime Production animated them, this server lettered them, and Music
+          Generation sang and arranged my lyrics. Lettered stills are saved with the character server's output and lettered
+          videos with Anime Production's, so each piece lands where the next step looks for it.
+        </p>
+      </section>
+
+      <!-- Get it -->
+      <section style="display:flex; justify-content:center; margin: 0 auto 3rem;">
+        <div class="pill-card" style="max-width:640px; width:100%;">
+          <div class="section-kicker">For everyone's use</div>
+          <h2>Get the server</h2>
+          <p>
+            It's open source (MIT), like the rest of the toolkit. Ask your AI harness to clone the
+            <code>webcomic-toolkit</code> repository and follow the setup docs in
+            <a href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/speech-bubble-mcp" target="_blank" rel="noopener noreferrer">speech-bubble-mcp</a>.
+            It needs Python 3.10 or newer, and ffmpeg only for video. No GPU.
+          </p>
+          <a class="button" href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/speech-bubble-mcp" target="_blank" rel="noopener noreferrer">
+            View the code on GitHub →
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+  <footer class="project-footer">
+    <div class="project-nav-inner">
+      <span style="font-size:var(--fs-label);color:var(--text-muted);">© 2026 Tobias Fong</span>
+      <span style="font-size:var(--fs-label);color:var(--text-muted);">Built with Claude</span>
+    </div>
+  </footer>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
