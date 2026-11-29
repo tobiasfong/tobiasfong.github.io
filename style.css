@@ -996,6 +996,41 @@ footer {
   color: var(--text);
 }
 
+/* ── Install block in each "Get the server" card: the one-line PyPI install,
+   then the GitHub and PyPI buttons side by side. ── */
+.install-block {
+  margin: 1.25rem 0 1.5rem;
+}
+.project-content p.install-label {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.install-block pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;           /* a long command scrolls inside the box on a phone */
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.install-block pre code { white-space: pre; }
+.project-content p.install-note {
+  margin: 0.6rem 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+}
+.install-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

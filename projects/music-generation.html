@@ -370,9 +370,23 @@
             You'll need ComfyUI and the ACE-Step weights; there are no custom nodes to install, and a 6&nbsp;GB
             card is enough.
           </p>
-          <a class="button" href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/music-generation-mcp" target="_blank" rel="noopener noreferrer">
-            View the code on GitHub →
-          </a>
+          <div class="install-block">
+            <p class="install-label">Install from PyPI</p>
+            <pre><code>claude mcp add -s user music-generation -- uvx music-generation-mcp</code></pre>
+            <p class="install-note">
+              With <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer">uv</a> installed,
+              that one line is the whole setup. It still needs ComfyUI and the models in its README. Or install the whole ecosystem with
+              <code>pip install webcomic-toolkit</code>, then <code>webcomic-toolkit setup</code>.
+            </p>
+          </div>
+          <div class="install-buttons">
+            <a class="button" href="https://github.com/tobiasfong/webcomic-toolkit/tree/master/servers/music-generation-mcp" target="_blank" rel="noopener noreferrer">
+              View the code on GitHub →
+            </a>
+            <a class="button secondary" href="https://pypi.org/project/music-generation-mcp/" target="_blank" rel="noopener noreferrer">
+              View on PyPI →
+            </a>
+          </div>
         </div>
       </section>
 
