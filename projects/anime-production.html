@@ -86,6 +86,70 @@
         .mv-pair, .mv-grid { grid-template-columns: 1fr; }
       }
       #manga-video h3 { margin-top: 2.25rem; }
+      /* Episodes: player left (about two-thirds), playlist right. The wrapper stretches to the
+         player's height (the grid row), and the list fills it absolutely, so each item is a
+         third of the player's height at any width, and the rest scroll. No script involved. */
+      .mv-watch {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 1.5rem;
+      }
+      .mv-playlist-wrap { position: relative; min-height: 0; }
+      .mv-player iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+        display: block;
+      }
+      .mv-playlist {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .mv-pl-item {
+        appearance: none;
+        flex: 0 0 calc((100% - 20px) / 3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        min-height: 0;
+      }
+      .mv-pl-item[hidden] { display: none; }
+      .mv-pl-item img {
+        height: 100%;
+        aspect-ratio: 16 / 9;
+        width: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        display: block;
+        flex: none;
+        transition: opacity 0.2s;
+      }
+      .mv-pl-item span {
+        font-size: var(--fs-body);
+        font-weight: 600;
+        color: var(--text);
+      }
+      .mv-pl-item:hover img { opacity: 0.8; }
+      .mv-pl-item:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+      @media (max-width: 760px) {
+        .mv-watch { grid-template-columns: 1fr; }
+        .mv-playlist-wrap { height: 300px; }
+      }
     </style>
 </head>
 
@@ -582,20 +646,55 @@
         </div>
       </header>
 
-      <!-- The episode -->
-      <section style="max-width: 900px; margin: 0 auto 3rem;">
-        <div class="section-kicker" style="text-align:center;">Episode 1</div>
+      <!-- The episodes: the one playing on the left, the rest in a playlist beside it (YouTube-style).
+           To add an episode, add a button below with its YouTube id and number; the script does the rest. -->
+      <section style="max-width: 1080px; margin: 0 auto 3rem;">
+        <div class="section-kicker" style="text-align:center;">Episode <span id="mv-ep-num">1</span> of 7</div>
         <h2 style="text-align:center; margin-top:0.25rem;">My wife and I regressed 7 years after an accident, and now she chooses another man</h2>
-        <figure style="margin: 1.5rem 0 0; display:flex; justify-content:center;">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/ACEhYwgdDn0"
-            title="My wife and I regressed 7 years after an accident, and now she chooses another man"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"
-            style="width:100%; max-width:900px; aspect-ratio:16/9; border:0; border-radius:16px; box-shadow: 0 12px 40px rgba(0,0,0,0.18); display:block;"
-          ></iframe>
-        </figure>
+        <div class="mv-watch">
+          <div class="mv-player">
+            <iframe
+              id="mv-player"
+              src="https://www.youtube-nocookie.com/embed/ACEhYwgdDn0"
+              title="My wife and I regressed 7 years after an accident, and now she chooses another man, Episode 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="mv-playlist-wrap">
+          <div class="mv-playlist" id="mv-playlist" aria-label="Other episodes">
+            <button type="button" class="mv-pl-item" data-ep="1" data-id="ACEhYwgdDn0" hidden>
+              <img src="https://i.ytimg.com/vi/ACEhYwgdDn0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 1</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="2" data-id="-q4EZMXqSHM">
+              <img src="https://i.ytimg.com/vi/-q4EZMXqSHM/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 2</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="3" data-id="hjl-0nwl0tQ">
+              <img src="https://i.ytimg.com/vi/hjl-0nwl0tQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 3</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="4" data-id="mptKl3OKjH0">
+              <img src="https://i.ytimg.com/vi/mptKl3OKjH0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 4</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="5" data-id="5P_tiSNSv64">
+              <img src="https://i.ytimg.com/vi/5P_tiSNSv64/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 5</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="6" data-id="DQT-9iELOy4">
+              <img src="https://i.ytimg.com/vi/DQT-9iELOy4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 6</span>
+            </button>
+            <button type="button" class="mv-pl-item" data-ep="7" data-id="zVft_aRVbqs">
+              <img src="https://i.ytimg.com/vi/zVft_aRVbqs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
+              <span>Episode 7</span>
+            </button>
+          </div>
+          </div>
+        </div>
         <div style="max-width: 900px; margin: 2rem auto 0;">
           <p>
             After an accident, my wife and I went back 7 years in time, and this time, she chooses another man.
@@ -798,6 +897,26 @@ webcomic-toolkit setup</code></pre>
   </footer>
 
     <script src="/script.js"></script>
+    <script>
+      // Episodes: clicking one in the playlist plays it in the main player; the playlist always
+      // lists the other episodes, in order.
+      (function () {
+        var player = document.getElementById('mv-player');
+        var list = document.getElementById('mv-playlist');
+        var num = document.getElementById('mv-ep-num');
+        if (!player || !list) return;
+        var title = player.title.replace(/, Episode \d+$/, '');
+        list.addEventListener('click', function (e) {
+          var item = e.target.closest('.mv-pl-item');
+          if (!item) return;
+          player.src = 'https://www.youtube-nocookie.com/embed/' + item.dataset.id + '?autoplay=1';
+          player.title = title + ', Episode ' + item.dataset.ep;
+          num.textContent = item.dataset.ep;
+          list.querySelectorAll('.mv-pl-item').forEach(function (b) { b.hidden = (b === item); });
+          list.scrollTop = 0;
+        });
+      })();
+    </script>
     <script>
       // Tabs: show one panel, mark its button, and keep the hash in step so a
       // link to #manga-video opens that tab. Any element with data-ap-tab
