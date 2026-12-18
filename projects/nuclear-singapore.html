@@ -582,6 +582,43 @@
       }
       @media (prefers-reduced-motion: reduce) { .nuc-fz.built .nuc-fz-core { animation: none; } }
       .nuc-card--solo { margin: 1.5rem 0; }
+      /* Fusion tabs: four topics in one card, so the page does not grow. Each tab has its
+         own color; the open one is filled, and the card's edge takes the same color. */
+      .nuc-ftabs { --c: #2e8a57; margin: 1.5rem 0; border: 2px solid var(--c); border-radius: 14px;
+                   background: color-mix(in srgb, var(--c) 7%, transparent); overflow: hidden; }
+      .nuc-ftabs[data-on="1"] { --c: #2e8a57; }
+      .nuc-ftabs[data-on="2"] { --c: #2f6fb3; }
+      .nuc-ftabs[data-on="3"] { --c: #b26a10; }
+      .nuc-ftabs[data-on="4"] { --c: #7046b8; }
+      .nuc-ftablist { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 12px 0; }
+      .nuc-ftablist button { --t: #2e8a57; flex: 1 1 180px; padding: 9px 12px; border: 2px solid var(--t);
+                             border-radius: 10px 10px 0 0; border-bottom: 0; background: var(--bg); color: var(--t);
+                             font: 700 14px/1.3 var(--font-heading); text-align: left; cursor: pointer; }
+      .nuc-ftablist button:nth-child(2) { --t: #2f6fb3; }
+      .nuc-ftablist button:nth-child(3) { --t: #b26a10; }
+      .nuc-ftablist button:nth-child(4) { --t: #7046b8; }
+      .nuc-ftablist button[aria-selected="true"] { background: var(--t); color: #fff; }
+      .nuc-ftablist button:focus-visible { outline: 3px solid var(--t); outline-offset: 2px; }
+      .nuc-fpanel { padding: 18px 20px 20px; border-top: 2px solid var(--c); }
+      .nuc-prose .nuc-fpanel p { margin: 0; font-size: var(--fs-prose); color: var(--text-body); }
+      .nuc-prose .nuc-fpanel p + p, .nuc-prose .nuc-fpanel p + ul, .nuc-prose .nuc-fpanel ul + p,
+      .nuc-prose .nuc-fpanel figure + p, .nuc-prose .nuc-fpanel p + figure { margin-top: 0.8em; }
+      .nuc-fpanel ul { margin: 0; padding-left: 1.2em; }
+      .nuc-fpanel li { font-size: var(--fs-prose); color: var(--text-body); }
+      .nuc-fpanel li + li { margin-top: 0.5em; }
+      .nuc-fdance { margin: 0.8em 0 0; }
+      .nuc-prose .nuc-fpanel figure:first-child { margin-top: 0; }
+      .nuc-prose .nuc-fpanel figure:first-child + p { margin-top: 0.9em; }
+      .nuc-fdance video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; }
+      .nuc-isotopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+      .nuc-isotopes figure { margin: 0; text-align: center; }
+      .nuc-isotopes img { width: 100%; height: auto; border-radius: 10px; display: block; }
+      .nuc-isotopes figcaption { margin-top: 4px; font: 700 14px var(--font-heading); color: var(--text); }
+      @media (max-width: 560px) {
+        .nuc-ftablist button { flex-basis: 100%; border-radius: 10px; border-bottom: 2px solid var(--t); }
+        .nuc-fpanel { padding: 14px 14px 16px; }
+        .nuc-isotopes { gap: 6px; }
+      }
       .nuc-prose .nuc-card--solo p + p { margin-top: 0.8em; }
 
       /* Fusion popup: a timeline, achieved above "today", targets below. */
@@ -1211,6 +1248,161 @@
           </p>
         </div>
 
+        <!-- Fusion in four tabs (his text, 2026-12-18). One card, so the page does not grow;
+             wireFusionTabs() switches the panels and recolors the card. -->
+        <div class="nuc-ftabs" id="nuc-ftabs" data-on="1">
+          <div class="nuc-ftablist" role="tablist" aria-label="More on nuclear fusion">
+            <button type="button" role="tab" id="nuc-ft-1" aria-controls="nuc-fp-1" aria-selected="true">Nuclear fusion is safer than nuclear fission</button>
+            <button type="button" role="tab" id="nuc-ft-2" aria-controls="nuc-fp-2" aria-selected="false" tabindex="-1">Attractive prospect</button>
+            <button type="button" role="tab" id="nuc-ft-3" aria-controls="nuc-fp-3" aria-selected="false" tabindex="-1">Challenges</button>
+            <button type="button" role="tab" id="nuc-ft-4" aria-controls="nuc-fp-4" aria-selected="false" tabindex="-1">Hydrogen power&mdash;a quick crash course</button>
+          </div>
+          <div class="nuc-fpanel" role="tabpanel" id="nuc-fp-1" aria-labelledby="nuc-ft-1">
+            <figure class="nuc-fdance">
+              <video autoplay muted loop playsinline preload="metadata" poster="/img/nuclear/fusion-meltdown-poster.jpg"
+                     aria-label="An anime-style reactor meltdown: the core has melted into a glowing molten heap, steam billows up and red alarm lights glare.">
+                <source src="https://github.com/tobiasfong/tobiasfong.github.io/releases/download/media-v1/fusion-meltdown.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <p>
+              In nuclear fission reactors, in order to generate electricity, we trigger a chain
+              reaction when splitting uranium atoms. This chain reaction is difficult to stop, and when
+              it goes out of control, it results in a meltdown&mdash;which is the catastrophe you see in
+              Chernobyl. Fukushima was different, as though its reactors shut down, the damaged cooling
+              meant that the fuel continued to emanate heat despite shutdown.
+            </p>
+            <p>
+              However, in nuclear fusion, there is no chain reaction, and so the process doesn&rsquo;t go
+              out of control. Instead, the nuclear process is disrupted and the whole thing goes cold as
+              fusion stops. This means a fusion reactor that loses control simply peters out instead of
+              melting down. There is no danger of meltdowns for nuclear fusion power plants, making it
+              comparatively safer than fission reactors, where a rampaging chain reaction or
+              heat-emanating fuel despite shutdown can lead to a meltdown.
+            </p>
+          </div>
+          <div class="nuc-fpanel" role="tabpanel" id="nuc-fp-2" aria-labelledby="nuc-ft-2" hidden>
+            <figure class="nuc-fdance">
+              <video autoplay muted loop playsinline preload="metadata" poster="/img/nuclear/fusion-magnets-poster.jpg"
+                     aria-label="An anime-style compact fusion reactor ringed by frosted superconducting magnet coils, cold vapor rolling off them and a ring of pink plasma glowing inside.">
+                <source src="https://github.com/tobiasfong/tobiasfong.github.io/releases/download/media-v1/fusion-magnets.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <p>
+              ITER has been around for decades, making use of low-temperature superconducting magnets in
+              an enormous facility. Fortunately, with recent advancements, we have developed stronger,
+              high-temperature superconducting magnets, which generate far stronger magnetic fields at
+              smaller sizes, allowing us to save space and build smaller facilities.
+            </p>
+            <p>
+              This is especially relevant for Singapore, which is land-scarce. A smaller nuclear fusion
+              power plant will benefit us more than one as immense as ITER.
+            </p>
+          </div>
+          <div class="nuc-fpanel" role="tabpanel" id="nuc-fp-3" aria-labelledby="nuc-ft-3" hidden>
+            <p>
+              The reason why nuclear fusion isn&rsquo;t commercially viable yet is down to several factors.
+            </p>
+            <ul>
+              <li>We have yet to sustain the reaction, maintain the super-high temperatures required, and
+                contain the plasma for more than several dozen minutes, with the current record being 39
+                minutes at 40 million &deg;C.[^66] Unfortunately, a nuclear fusion power plant needs to run
+                for hours at 100 million &deg;C.</li>
+              <li>The materials required to build the plasma containment chamber are not durable enough.</li>
+              <li>Currently, the most practical fusion reactors make use of deuterium-tritium fuel (more in
+                the next section), which produces lots of neutrons&mdash;these neutrons then bombard the
+                containment walls, rendering them radioactive and damaged, which goes back to our previous
+                point about the materials not durable enough.</li>
+              <li>Though we have succeeded in triggering nuclear fusion, there is little to no net energy
+                gain to make it commercially viable&mdash;often, the amount of energy used to ignite the
+                nuclear fusion reaction exceeds the quantity of energy generated from it.</li>
+            </ul>
+          </div>
+          <div class="nuc-fpanel" role="tabpanel" id="nuc-fp-4" aria-labelledby="nuc-ft-4" hidden>
+            <p>
+              Unlike nuclear fission power plants, which rely on uranium-235 as a fuel, nuclear fusion
+              power plants make use of hydrogen. By now, most of us are familiar with how the sun fuses
+              hydrogen atoms into helium atoms&mdash;the process of nuclear fusion that basically powers
+              our solar system.
+            </p>
+            <p>
+              But what is less known is that there are three types of hydrogen involved&mdash;three
+              isotopes, for those of you who are more chemically inclined. The most abundant isotope of
+              hydrogen is protium, whose nucleus is basically a single proton with no neutron. Then we
+              have deuterium, or hydrogen-2, which has 1 proton and 1 neutron in its nucleus. This is
+              less abundant, but we&rsquo;re still able to extract deuterium from seawater, and it makes up
+              0.015% of hydrogen atoms on Earth.
+            </p>
+            <div class="nuc-isotopes">
+              <figure>
+                <img src="/img/nuclear/atom-protium.jpg" width="444" height="320" loading="lazy"
+                     alt="A cartoon hydrogen atom: a smiling blue ball, its nucleus, waving, with one red electron on a ring around it." />
+                <figcaption>Protium</figcaption>
+              </figure>
+              <figure>
+                <img src="/img/nuclear/atom-deuterium.jpg" width="444" height="320" loading="lazy"
+                     alt="The same cartoon atom, hands on hips and grinning, with one green neutron stuck to its head." />
+                <figcaption>Deuterium</figcaption>
+              </figure>
+              <figure>
+                <img src="/img/nuclear/atom-tritium.jpg" width="444" height="320" loading="lazy"
+                     alt="The same cartoon atom, jumping with a fist in the air, with two green neutrons stuck to its head like horns." />
+                <figcaption>Tritium</figcaption>
+              </figure>
+            </div>
+            <p>
+              Tritium, or hydrogen atoms with 1 proton and 2 neutrons in their nucleus, is the issue here.
+              Not only is it so exceedingly rare that it can only be created artificially, it is
+              radioactive. Indeed, it is the deuterium-tritium reaction in nuclear fusion power plants
+              that produces the neutrons that bombard the containment walls and cause them to be
+              radioactive and damaged, requiring constant replacement. This adds to the cost of
+              maintenance, which is a huge factor of whether nuclear fusion is commercially viable or
+              not. However, it is currently the most realistic step for us in achieving commercially
+              viable and practical nuclear fusion, and also the easiest to trigger.
+            </p>
+            <!-- The fusion-dance parody: deuterium + tritium -> helium-4 + a spare neutron.
+                 LTX-2.5 takes with a drawn flash and neutron (anime-production _fusion_dance). -->
+            <figure class="nuc-fdance">
+              <video autoplay muted loop playsinline preload="metadata" poster="/img/nuclear/fusion-dance-poster.jpg"
+                     aria-label="Cartoon deuterium and tritium atoms do a fusion dance, touch fingertips, and in a golden flash become one helium atom, while a spare neutron flies off.">
+                <source src="https://github.com/tobiasfong/tobiasfong.github.io/releases/download/media-v1/fusion-dance.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <p>
+              There are two alternatives to avoiding tritium. One, which the US company Helion is trying
+              to achieve, is a deuterium-deuterium reaction that combines them to helium-3, which vastly
+              reduces the amount of neutrons released upon fusion. It does not completely eliminate
+              bombardment, but it is a lot less than the standard deuterium-tritium. These helium-3
+              isotopes are then reused in a closed-loop recyclable nuclear fusion reaction. It does
+              require much higher temperatures, though.
+            </p>
+            <p>
+              The final alternative is the ideal one and one we&rsquo;re all striving for, but probably
+              decades away. It&rsquo;s the hydrogen-boron nuclear fusion, which was achieved by China&rsquo;s ENN in
+              September 2026, the first time a commercial fusion company did so on its own device.[^67]
+              Unlike deuterium and tritium, hydrogen-boron only uses protium and almost eliminates the
+              risk of radiation as there are no neutrons ejected during this process. So helium-4
+              isotopes are produced from the fusion. It also erases the risk of damaged containment walls
+              as they aren&rsquo;t bombarded by the neutrons, thus we need less maintenance and
+              replacement. Also, it means less space, which is ideal for Singapore. Smaller facilities,
+              with no need to worry about storage space for radioactive, damaged containment and tritium.
+            </p>
+            <p>
+              The problem, of course, is that hydrogen-boron requires extremely high
+              temperatures&mdash;a billion degrees Celsius, normally, though ENN was able to circumvent
+              that by bombarding the plasma with high-energy beams and radio waves, reducing it to only
+              100 million degrees Celsius. Furthermore, the net energy gain is far too small at the
+              moment, and we&rsquo;re unable to sustain such a difficult reaction. However, it&rsquo;s
+              considered the holy grail of energy because it neither generates neutrons nor carbon, and
+              is literally the cleanest power.
+            </p>
+            <p>
+              Given that we might be planning to set up a hydrogen power plant on Pulau Tekong, by the
+              time the decades are up, we might be able to refurbish and upgrade the hydrogen power plant
+              on Tekong into a nuclear fusion power plant. One can dream.
+            </p>
+          </div>
+        </div>
+
         <p>
           This is a simplified plasma simulation that shows how a tokamak works. Our simulation allows
           you to change the heat and density, and swap between two machines. Real simulations have far
@@ -1245,11 +1437,6 @@
           </div>
           <p class="nuc-plasma-status" id="nuc-plasma-status" aria-live="polite"></p>
         </div>
-        <p>
-          A fusion reactor that loses control simply peters out instead of melting down, as there
-          is no chain reaction. This makes it comparatively safer than fission reactors, where a
-          rampaging chain reaction or heat-emanating fuel despite shutdown can lead to a meltdown.
-        </p>
       </section>
 
       <!-- ── Popular imagination ── -->
@@ -1477,10 +1664,16 @@
           <li id="ref-65">
             Napier, Susan J. <em>Anime from Akira to Howl&rsquo;s Moving Castle: Experiencing Contemporary Japanese Animation</em>. Updated ed. New York: Palgrave Macmillan, 2005.
           </li>
+          <li id="ref-66">
+            CEA. <a href="https://www.cea.fr/presse/Pages/actualites-communiques/energies/fusion-nucleaire-tokamak-west-etablit-nouveau-record-mondial.aspx" target="_blank" rel="noopener noreferrer">&ldquo;Fusion nucl&eacute;aire&nbsp;: le tokamak WEST du CEA &eacute;tablit un nouveau record mondial.&rdquo;</a> Press release, December 2026.
+          </li>
+          <li id="ref-67">
+            <a href="https://www.scmp.com/news/china/science/article/3369086/chinese-commercial-reactor-achieves-nuclear-fusion-clean-hydrogen-boron-fuel" target="_blank" rel="noopener noreferrer">&ldquo;Chinese Commercial Reactor Achieves Nuclear Fusion with Clean Hydrogen-Boron Fuel.&rdquo;</a> <em>South China Morning Post</em>, September 2026.
+          </li>
         </ol>
       </section>
     </main>
 
-    <script src="/js/nuclear-singapore.js?v=20261022c"></script>
+    <script src="/js/nuclear-singapore.js?v=20261218a"></script>
   </body>
 </html>
