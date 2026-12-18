@@ -781,8 +781,13 @@
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        el(t.getAttribute('aria-controls')).hidden = !on;
+        var panel = el(t.getAttribute('aria-controls'));
+        panel.hidden = !on;
         if (on) { root.setAttribute('data-on', String(i + 1)); }
+        // the loops play like GIFs: start a panel's video when it is shown, pause the rest
+        [].forEach.call(panel.querySelectorAll('video'), function (v) {
+          if (on) { var pl = v.play(); if (pl && pl.catch) { pl.catch(function () {}); } } else { v.pause(); }
+        });
       });
     }
     tabs.forEach(function (t, i) {
