@@ -139,10 +139,27 @@
         flex: none;
         transition: opacity 0.2s;
       }
-      .mv-pl-item span {
-        font-size: var(--fs-body);
-        font-weight: 600;
+      .mv-pl-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .mv-pl-ep {
+        font-size: var(--fs-label);
+        font-weight: 700;
         color: var(--text);
+      }
+      /* Long titles stop at three lines with an ellipsis rather than overflow the row. */
+      .mv-pl-title {
+        font-size: var(--fs-caption);
+        line-height: 1.4;
+        color: var(--text-muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .project-content p.mv-ep-title {
+        text-align: center;
+        margin: 0.25rem auto 0;
+        color: var(--text-body);
+        font-size: var(--fs-prose);
       }
       .mv-pl-item:hover img { opacity: 0.8; }
       .mv-pl-item:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
@@ -647,16 +664,18 @@
       </header>
 
       <!-- The episodes: the one playing on the left, the rest in a playlist beside it (YouTube-style).
-           To add an episode, add a button below with its YouTube id and number; the script does the rest. -->
+           To add an episode, add a button below with its YouTube id, number and title (data-title,
+           and the same title in its .mv-pl-title); the script does the rest. -->
       <section style="max-width: 1080px; margin: 0 auto 3rem;">
         <div class="section-kicker" style="text-align:center;">Episode <span id="mv-ep-num">1</span> of 11</div>
         <h2 style="text-align:center; margin-top:0.25rem;"><span lang="zh-Hans">有丰诚事竟成</span> / Sincerity Begets Success</h2>
+        <p class="mv-ep-title" id="mv-ep-title">My wife and I regressed 7 years after an accident, and now she chooses another man</p>
         <div class="mv-watch">
           <div class="mv-player">
             <iframe
               id="mv-player"
               src="https://www.youtube-nocookie.com/embed/ACEhYwgdDn0"
-              title="Sincerity Begets Success, Episode 1"
+              title="Sincerity Begets Success, Episode 1: My wife and I regressed 7 years after an accident, and now she chooses another man"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
               loading="lazy"
@@ -664,49 +683,49 @@
           </div>
           <div class="mv-playlist-wrap">
           <div class="mv-playlist" id="mv-playlist" aria-label="Other episodes">
-            <button type="button" class="mv-pl-item" data-ep="1" data-id="ACEhYwgdDn0" hidden>
+            <button type="button" class="mv-pl-item" data-ep="1" data-id="ACEhYwgdDn0" data-title="My wife and I regressed 7 years after an accident, and now she chooses another man" hidden>
               <img src="https://i.ytimg.com/vi/ACEhYwgdDn0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 1</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 1</span><span class="mv-pl-title">My wife and I regressed 7 years after an accident, and now she chooses another man</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="2" data-id="-q4EZMXqSHM">
+            <button type="button" class="mv-pl-item" data-ep="2" data-id="-q4EZMXqSHM" data-title="Shall I introduce you to a girl I know?">
               <img src="https://i.ytimg.com/vi/-q4EZMXqSHM/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 2</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 2</span><span class="mv-pl-title">Shall I introduce you to a girl I know?</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="3" data-id="hjl-0nwl0tQ">
+            <button type="button" class="mv-pl-item" data-ep="3" data-id="hjl-0nwl0tQ" data-title="How I met my wife">
               <img src="https://i.ytimg.com/vi/hjl-0nwl0tQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 3</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 3</span><span class="mv-pl-title">How I met my wife</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="4" data-id="mptKl3OKjH0">
+            <button type="button" class="mv-pl-item" data-ep="4" data-id="mptKl3OKjH0" data-title="Saving my future wife&#x27;s grandfather">
               <img src="https://i.ytimg.com/vi/mptKl3OKjH0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 4</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 4</span><span class="mv-pl-title">Saving my future wife's grandfather</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="5" data-id="5P_tiSNSv64">
+            <button type="button" class="mv-pl-item" data-ep="5" data-id="5P_tiSNSv64" data-title="The Fall of Bai Ning Bing - her White Moonlight">
               <img src="https://i.ytimg.com/vi/5P_tiSNSv64/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 5</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 5</span><span class="mv-pl-title">The Fall of Bai Ning Bing - her White Moonlight</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="6" data-id="DQT-9iELOy4">
+            <button type="button" class="mv-pl-item" data-ep="6" data-id="DQT-9iELOy4" data-title="Invitation to a Birthday Banquet, and the Haunted Music Shop">
               <img src="https://i.ytimg.com/vi/DQT-9iELOy4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 6</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 6</span><span class="mv-pl-title">Invitation to a Birthday Banquet, and the Haunted Music Shop</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="7" data-id="zVft_aRVbqs">
+            <button type="button" class="mv-pl-item" data-ep="7" data-id="zVft_aRVbqs" data-title="The Hongmen Banquet">
               <img src="https://i.ytimg.com/vi/zVft_aRVbqs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 7</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 7</span><span class="mv-pl-title">The Hongmen Banquet</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="8" data-id="-uW-Fj18QMo">
+            <button type="button" class="mv-pl-item" data-ep="8" data-id="-uW-Fj18QMo" data-title="Goodbye, Bai Ning Bing">
               <img src="https://i.ytimg.com/vi/-uW-Fj18QMo/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 8</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 8</span><span class="mv-pl-title">Goodbye, Bai Ning Bing</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="9" data-id="wGLEWZwcFk8">
+            <button type="button" class="mv-pl-item" data-ep="9" data-id="wGLEWZwcFk8" data-title="The Ferocious Mother-in-Law">
               <img src="https://i.ytimg.com/vi/wGLEWZwcFk8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 9</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 9</span><span class="mv-pl-title">The Ferocious Mother-in-Law</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="10" data-id="-T2o1voJmL4">
+            <button type="button" class="mv-pl-item" data-ep="10" data-id="-T2o1voJmL4" data-title="I would like to buy a car">
               <img src="https://i.ytimg.com/vi/-T2o1voJmL4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 10</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 10</span><span class="mv-pl-title">I would like to buy a car</span></span>
             </button>
-            <button type="button" class="mv-pl-item" data-ep="11" data-id="RzHsoKd638Q">
+            <button type="button" class="mv-pl-item" data-ep="11" data-id="RzHsoKd638Q" data-title="Counterattack of the Supersmart House Husband">
               <img src="https://i.ytimg.com/vi/RzHsoKd638Q/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" />
-              <span>Episode 11</span>
+              <span class="mv-pl-text"><span class="mv-pl-ep">Episode 11</span><span class="mv-pl-title">Counterattack of the Supersmart House Husband</span></span>
             </button>
           </div>
           </div>
@@ -920,12 +939,14 @@ webcomic-toolkit setup</code></pre>
         var list = document.getElementById('mv-playlist');
         var num = document.getElementById('mv-ep-num');
         if (!player || !list) return;
-        var title = player.title.replace(/, Episode \d+$/, '');
+        var series = 'Sincerity Begets Success';
+        var epTitle = document.getElementById('mv-ep-title');
         list.addEventListener('click', function (e) {
           var item = e.target.closest('.mv-pl-item');
           if (!item) return;
           player.src = 'https://www.youtube-nocookie.com/embed/' + item.dataset.id + '?autoplay=1';
-          player.title = title + ', Episode ' + item.dataset.ep;
+          player.title = series + ', Episode ' + item.dataset.ep + ': ' + item.dataset.title;
+          if (epTitle) epTitle.textContent = item.dataset.title;
           num.textContent = item.dataset.ep;
           list.querySelectorAll('.mv-pl-item').forEach(function (b) { b.hidden = (b === item); });
           list.scrollTop = 0;
